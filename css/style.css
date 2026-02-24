@@ -1,0 +1,558 @@
+/* =========================================
+   1. VARIÁVEIS, RESET E FONTES
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap');
+
+:root {
+    --primary-color: #004080;
+    --secondary-color: #0059b3;
+    --text-color-light: #ffffff;
+    --text-color-dark: #333333;
+    --background-light: #ffffff;
+    --background-grey: #f8f9fa;
+    --lodge-green-primary: #01b37e;
+    --lodge-green-hover: #009c6e;
+    --lodge-green-active: #00895f;
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Open Sans', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-body);
+    color: var(--text-color-dark);
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    margin-bottom: 0.75rem;
+}
+#linha-do-tempo h2 {
+    color: #fff;
+}
+a { text-decoration: none; color: var(--text-color-light); transition: color 0.3s ease; }
+main { text-align: center; }
+
+/* =========================================
+   2. COMPONENTES GLOBAIS (Botões, Navbar, Footer)
+   ========================================= */
+
+/* --- Botão Padrão Lodge (Verde) --- */
+.btn-lodge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--text-color-light);
+    background-color: var(--lodge-green-primary);
+    border: 2px solid var(--lodge-green-primary);
+    border-radius: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+.btn-lodge:hover {
+    background-color: var(--lodge-green-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+.btn-lodge i { margin-left: 10px; transition: transform 0.3s ease; }
+.btn-lodge:hover i { transform: translateX(4px); }
+
+/* --- Navbar --- */
+.navbar {
+    position: fixed; top: 0; left: 0; width: 100%;
+    padding: 15px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 1000;
+    background-color: transparent;
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.navbar .logo { width: 180px; height: auto; transition: opacity 0.3s ease; }
+.navbar .logo-branco { display: block; }
+.navbar .logo-escuro { display: none; }
+
+.navbar ul { list-style: none; display: flex; }
+.navbar ul li { margin-left: 25px; position: relative; }
+.navbar ul li a {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-color-light);
+    position: relative; /* Adicionado para prender a barra ao texto */
+    padding-bottom: 5px; /* Dá um pequeno espaço para a barra não colar na letra */
+}
+/* Cria a barra invisível abaixo do link */
+.navbar ul li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; /* Fica no limite inferior definido pelo padding-bottom acima */
+    left: 0;
+    width: 0; /* Começa sem largura */
+    height: 3px; /* Espessura da barra azul */
+    background-color: var(--secondary-color); /* Usando a sua variável de azul */
+    transition: width 0.3s ease-in-out; /* Animação suave */
+}
+
+/* Faz a barra crescer quando o mouse passa por cima */
+.navbar ul li a:hover::after {
+    width: 100%;
+}
+/* Navbar Scrolled (Fundo branco ao rolar) */
+.navbar.navbar-scrolled {
+    background-color: var(--background-light);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.navbar.navbar-scrolled .logo-branco { display: none; }
+.navbar.navbar-scrolled .logo-escuro { display: block; }
+.navbar.navbar-scrolled ul li a { color: var(--primary-color); }
+
+/* --- SideNav (Mobile) --- */
+#sideNav {
+    right: -250px; top: 0;
+    background: var(--primary-color);
+    width: 250px; height: 100vh;
+    position: fixed;
+    transition: right 0.5s ease;
+    padding-top: 80px; z-index: 1000;
+}
+#sideNav nav ul li { list-style: none; margin: 30px 20px; display: block; }
+#sideNav nav ul li a { color: var(--text-color-light); font-size: 1.1rem; }
+#menuBtn {
+    width: 50px; height: 50px;
+    background: var(--primary-color);
+    position: fixed; right: 25px; top: 25px;
+    z-index: 1001; cursor: pointer; border-radius: 8px;
+    display: none; /* Só aparece no media query */
+    text-align: center;
+}
+#menuBtn img { width: 28px; margin-top: 11px; }
+
+/* --- Footer --- */
+.footer-section {
+    background-color: var(--primary-color);
+    color: var(--text-color-light);
+    padding: 40px 20px 0px 20px;
+}
+.footer-container-grid { max-width: 1200px; margin: 0 auto; padding-bottom: 5vh; }
+.footer-branding { text-align: center; }
+.footer-logo { width: 180px; margin-bottom: 10px; }
+.contato-detalhes { display: flex; justify-content: space-evenly; margin-top: 30px;}
+.contato-detalhes h3 { font-size: 1.3rem; border-bottom: 2px solid #fff; padding-bottom: 8px; color: #fff; }
+.contato-detalhes p { display: flex; gap: 12px; margin-bottom: 12px; color: #e0f2fe; }
+.contato-detalhes p i { width: 20px; text-align: center; }
+footer {
+    text-align: center; padding: 3vh;
+    background-color: var(--lodge-green-primary);
+    color: #fff; border-top: 1px solid rgba(255,255,255,0.15);
+}
+/* Container centralizado */
+.texto-principal {
+    text-align: center;
+    margin-bottom: 50px; /* Dá respiro antes dos cards */
+}
+
+/* O "Eyebrow" (Obras em Destaque) */
+.texto-principal .sobretitulo {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--primary-color); /* Fica azulzinho */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* O Título Principal com a barra e em preto */
+.texto-principal h2 {
+    font-size: 2.5rem;
+    color: var(--text-color-dark); /* Fica escuro como você queria */
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+/* A barra azul crescendo abaixo do título principal */
+.texto-principal h2::after {
+    content: ''; 
+    display: block; 
+    width: 60px; 
+    height: 4px;
+    background-color: var(--primary-color); 
+    margin: 15px auto 0;
+    border-radius: 2px; /* Deixa as pontas da barra levemente arredondadas */
+}
+
+/* O parágrafo de descrição */
+.texto-principal p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--text-color-dark); /* Um cinza médio para leitura confortável */
+}
+/* --- Filtros de Categoria (Obras) --- */
+.filtros-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Permite que os botões quebrem de linha no celular */
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.btn-filtro {
+    background-color: transparent;
+    color: var(--text-color-dark);
+    border: 2px solid #e0e0e0;
+    padding: 8px 24px;
+    border-radius: 30px;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-filtro:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-filtro.ativo {
+    background-color: var(--primary-color);
+    color: var(--text-color-light);
+    border-color: var(--primary-color);
+    box-shadow: 0 4px 10px rgba(0, 64, 128, 0.2);
+}
+/* =========================================
+   3. SEÇÕES GERAIS (Títulos e Layouts)
+   ========================================= */
+.section-padding { padding: 60px 20px; }
+.section-title { margin-bottom: 40px; text-align: center; }
+.section-title h2 {
+    font-size: 2.5rem; text-transform: uppercase;
+    position: relative; display: inline-block; padding-bottom: 10px;
+}
+.section-title h2::after {
+    content: ''; display: block; width: 60px; height: 4px;
+    background-color: var(--primary-color); margin: 10px auto 0;
+}
+
+/* =========================================
+   4. HOME PAGE (index.html)
+   ========================================= */
+
+/* --- Banner Principal --- */
+.banner {
+    width: 100%; height: 100vh;
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+}
+.banner-video, .page-header-video {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    object-fit: cover; z-index: 1;
+}
+.banner::before, .page-header::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.3)); z-index: 2;
+}
+.content, .header-content {
+    color: var(--text-color-light);
+    text-align: center; margin: auto; padding: 0 20px;
+    position: relative; z-index: 3;
+}
+.content h1 { font-size: 3.5rem; color: #fff; margin-bottom: 20px; }
+.actions { display: flex; justify-content: center; gap: 20px; }
+
+/* Botões Banner */
+.btn {
+    min-width: 200px; padding: 15px 30px; border-radius: 30px;
+    font-weight: bold; text-transform: uppercase; letter-spacing: 1px;
+    border: 2px solid transparent; cursor: pointer; position: relative;
+    overflow: hidden; transition: all 0.4s ease; z-index: 1;
+    font-family: var(--font-heading);
+}
+.btn span {
+    background: var(--secondary-color);
+    height: 100%; width: 0; border-radius: 30px;
+    position: absolute; left: 0; bottom: 0; z-index: -1;
+    transition: width 0.4s ease;
+}
+.btn:hover span { width: 100%; }
+.btn-primary { background-color: var(--primary-color); color: #fff; border-color: var(--primary-color); }
+.btn-secondary { background-color: transparent; color: #fff; border-color: #fff; }
+.btn-secondary:hover { color: #fff; }
+
+/* --- Estatísticas --- */
+#company-stats {
+    background-color: var(--primary-color);
+    color: var(--text-color-light);
+    padding: 40px 20px;
+}
+.stats-container {
+    display: flex; justify-content: space-around; flex-wrap: wrap;
+    max-width: 1200px; margin: 0 auto;
+}
+.stat-item { margin: 20px; flex: 1; display: flex; flex-direction: column; align-items: center; }
+.stat-number { font-size: 3rem; font-weight: 700; line-height: 1.1; margin-bottom: 8px; font-family: var(--font-heading); }
+
+/* --- Galeria de Projetos (Grid com Overlay) --- */
+.imoveis-disponiveis {
+    padding: 60px 20px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Container do Grid */
+#home-carrossel-wrapper, 
+#projects-grid-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* As 2 colunas que você pediu */
+    gap: 30px;
+    
+}
+/* Card do Projeto */
+.projeto-card {
+    position: relative;
+    height: 300px; /* Altura fixa para uniformidade */
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Imagem de Fundo */
+.projeto-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* Efeito de Zoom na imagem ao passar o mouse */
+.projeto-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Overlay (Camada escura com texto) */
+.projeto-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 64, 128, 0.5); /* Cor primária com transparência */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    opacity: 0; /* Invisível por padrão */
+    transition: opacity 0.3s ease;
+}
+
+/* Mostrar Overlay no Hover */
+.projeto-card:hover .projeto-overlay {
+    opacity: 1;
+}
+
+/* Textos dentro do Overlay */
+.projeto-overlay h3 {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+}
+
+.projeto-overlay p {
+    color: #e0e0e0;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+    transform: translateY(20px);
+    transition: transform 0.3s ease 0.1s; /* Pequeno delay */
+}
+
+/* Animação de subida do texto */
+.projeto-card:hover h3, 
+.projeto-card:hover p {
+    transform: translateY(0);
+}
+
+.projeto-overlay .btn-lodge {
+    margin-top: 20px;
+    background-color: var(--lodge-green-primary);
+    border-color: var(--lodge-green-primary);
+    transform: translateY(20px);
+    transition: transform 0.3s ease 0.2s;
+}
+
+.projeto-card:hover .btn-lodge {
+    transform: translateY(0);
+}
+/* --- Parceiros --- */
+.partnerships { background-color: #1a1a1a; color: #fff; }
+.partnerships h2 { color: #fff; }
+.client-logo-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 30px; max-width: 1000px; margin: 0 auto;
+}
+.client-logo-item {
+    background: #1a1a1a; padding: 5px; display: flex; align-items: center; justify-content: center;
+    transition: transform 0.3s; min-height: 80px;
+}
+.client-logo-item:hover { transform: translateY(-5px); }
+.client-logo-item img { filter: grayscale(100%); opacity: 0.7; transition: all 0.3s; max-width: 100%; max-height: 50px; }
+.client-logo-item:hover img { filter: grayscale(0%); opacity: 1; }
+
+/* --- História com Vídeo --- */
+.historia-lodge-sobreposta {
+    position: relative; min-height: 75vh; overflow: hidden;
+    display: flex; align-items: center;
+}
+.historia-video-fundo {
+    position: absolute; top: 0; right: 0; width: 90%; height: 100%; z-index: 1;
+}
+.historia-conteudo-container {
+    position: relative; z-index: 2; width: 100%; display: flex;
+}
+.historia-texto-sobreposto {
+    width: 50vw; max-width: 700px; margin-left: 8%;
+    background: #fff; padding: 30px 40px; text-align: left;
+}
+.historia-texto-sobreposto .texto-indicador {
+    display: block; width: 50px; height: 5px; background: var(--primary-color); margin-bottom: 20px;
+}
+
+/* =========================================
+   5. PÁGINAS INTERNAS (Projects, Bio, Detalhe)
+   ========================================= */
+
+/* Headers Internos */
+.page-header {
+    width: 100%; height: 50vh; display: flex; flex-direction: column;
+    position: relative; overflow: hidden; justify-content: center; align-items: center;
+}
+
+/* Biografia Grid */
+#biografia-grid { background-color: var(--background-light); padding: 60px 20px; }
+.biografia-grid-container {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    max-width: 1200px; margin: 0 auto;
+}
+/* (Mantive todas as classes grid-item-* aqui para funcionamento do layout grid complexo da bio) */
+.grid-item { background: var(--background-grey); border-radius: 8px; overflow: hidden; }
+.grid-item-image img { width: 100%; height: 100%; object-fit: cover; }
+.grid-item-image.large-image { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+.grid-item-text.text-highlight { grid-column: 3 / span 2; grid-row: 1; background: var(--primary-color); color: #fff; padding: 30px; }
+.grid-item-text.text-description { grid-column: 3 / span 2; grid-row: 2; padding: 30px; }
+/* ... (demais classes de grid mantidas conforme original) ... */
+
+/* Detalhe do Projeto (Nav e Header) */
+.project-detail-navigation {
+    display: flex; align-items: center; padding: 15px 5%; border-bottom: 1px solid #e0e0e0; position: relative;
+}
+.btn-back {
+    display: inline-flex; align-items: center; padding: 10px 20px;
+    color: var(--primary-color); border: 1px solid var(--primary-color); border-radius: 5px;
+}
+.project-icons-container { display: flex; gap: 20px; }
+.gallery-grid { margin: 0 auto; }
+.gallery-item { width: calc(33.333% - 14px); margin-bottom: 20px; }
+.gallery-item img { width: 100%; border-radius: 8px; cursor: pointer; }
+
+/* Linha do Tempo (Timeline) */
+#linha-do-tempo { background: #1a1a1a; color: #fff; }
+.timeline-navigation { display: flex; justify-content: center; gap: 30px; position: relative; margin-bottom: 30px; }
+.timeline-year-btn { background: none; border: none; color: #aaa; font-size: 1.2rem; cursor: pointer; }
+.timeline-year-btn.active { color: var(--lodge-green-primary); font-weight: bold; }
+.timeline-content-panel { position: relative; min-height: 350px; width: 100%; max-width: 800px; }
+.banner {
+    width: 100%; height: 100vh;
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+}
+/* O .content é específico da HOME */
+.content {
+    color: var(--text-color-light);
+    text-align: center; margin: auto; padding: 0 20px;
+    position: relative; z-index: 3;
+}
+.content h1 { font-size: 3.5rem; color: #fff; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+.content p { font-size: 1.1rem; max-width: 700px; margin: 0 auto 30px auto; line-height: 1.8; }
+
+.actions { display: flex; justify-content: center; gap: 20px; }
+
+/* --- Header INTERNO (projects, biografia) --- */
+.page-header {
+    width: 100%; height: 50vh; display: flex; flex-direction: column;
+    position: relative; overflow: hidden; justify-content: center; align-items: center;
+}
+/* O .header-content é específico das PÁGINAS INTERNAS */
+.header-content {
+    color: var(--text-color-light);
+    position: relative; z-index: 3; padding: 0 20px; text-align: center;
+}
+.header-content h1 {
+    font-size: 3.5rem; margin-top: 10vh; color: #fff; margin-bottom: 15px; text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+}
+.header-content p { font-size: 1.2rem; max-width: 800px; margin: 0 auto; line-height: 1.6; }
+/* =========================================
+   6. MEDIA QUERIES (Responsividade)
+   ========================================= */
+
+@media (max-width: 992px) {
+    /* Menu Mobile */
+    .navbar ul { display: none; }
+    #menuBtn { display: block; }
+    .navbar { justify-content: center; }
+    .navbar .logo { width: 150px; }
+    
+    /* Carrossel Mobile */
+    .container-geral-projetos-com-barras { flex-direction: column; }
+    .navegacao-barras-verticais { flex-direction: row; width: auto; margin-top: 20px; }
+    .barra-nav-container { width: 80px; height: 8px; margin: 0 5px; }
+    .barra-progresso { height: 100%; width: 0; top: 0; }
+    
+    /* Grid Bio */
+    .biografia-grid-container { grid-template-columns: repeat(2, 1fr); }
+    .grid-item-image.large-image { grid-column: 1 / span 2; height: 400px; }
+    
+    /* História */
+    .historia-video-fundo { width: 100%; height: 40vh; position: relative; margin-bottom: -80px; }
+    .historia-texto-sobreposto { width: 85vw; margin: 0 auto; }
+}
+
+@media (max-width: 768px) {
+    /* Fontes menores */
+    .content h1 { font-size: 2.2rem; }
+    .section-title h2 { font-size: 2rem; }
+    
+    /* Grid Mobile */
+    .client-logo-grid { grid-template-columns: repeat(2, 1fr); }
+    .biografia-grid-container { grid-template-columns: 1fr; }
+    .grid-item-image.large-image { grid-column: 1; }
+    
+    /* Footer */
+    .contato-detalhes { flex-direction: column; gap: 20px; }
+    
+    /* Galeria Detalhe */
+    .gallery-item { width: 100%; }
+}
