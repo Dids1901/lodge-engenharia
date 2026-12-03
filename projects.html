@@ -4,25 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Obras - Lodge Engenharia</title>
+    <meta name="description" content="Portfólio de obras da Lodge Engenharia: projetos corporativos, culturais, varejo, industriais e mais em São Paulo.">
+    <meta name="theme-color" content="#004080">
+    <meta property="og:title" content="Portfólio de Obras - Lodge Engenharia">
+    <meta property="og:image" content="assets/img/posters/buildings.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" href="assets/img/lodgeLogo.png">
 </head>
 <body>
 
     <header class="page-header"></header>
 
     <main>
-    <section class="imoveis-disponiveis section-padding">
-        
-        <div id="filtros-categoria" class="filtros-container"></div>
+        <section class="imoveis-disponiveis section-padding">
+            <div id="filtros-categoria" class="filtros-container"></div>
+            <div id="projects-grid-wrapper" class="galeria-grid galeria-3col" aria-live="polite"></div>
+        </section>
 
-        <div id="projects-grid-wrapper">
+        <section class="historico section-padding">
+            <div class="section-title">
+                <h2>Histórico de Obras</h2>
+                <p>Desde 1989, mais de 60 obras para empresas de diversos setores. Algumas delas:</p>
             </div>
-    </section>
-</main>
+            <ul id="historico-obras" class="historico-lista"></ul>
+            <a href="#contato-footer" class="btn-lodge">FALE COM A GENTE <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </section>
+    </main>
 
     <section id="contato-footer" class="footer-section"></section>
-    <script type="module" src="js/app.js"></script>
 
+    <script type="module" src="js/app.js"></script>
 </body>
 </html>

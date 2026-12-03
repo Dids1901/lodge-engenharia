@@ -4,72 +4,79 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lodge Engenharia - Construindo Sonhos</title>
+    <meta name="description" content="Lodge Engenharia: mais de 35 anos executando obras corporativas, comerciais, culturais e industriais em São Paulo, com qualidade, preço e prazo.">
+    <meta name="theme-color" content="#004080">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lodge Engenharia - Construindo Sonhos">
+    <meta property="og:description" content="Mais de 35 anos executando obras corporativas, comerciais, culturais e industriais em São Paulo.">
+    <meta property="og:image" content="assets/img/posters/centralPark.jpg">
+    <meta property="og:locale" content="pt_BR">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" href="assets/img/martelo.png">
+    <link rel="icon" href="assets/img/lodgeLogo.png">
 </head>
 <body>
 
     <header class="banner">
-        <video autoplay muted loop playsinline class="banner-video">
+        <video autoplay muted loop playsinline class="banner-video" poster="assets/img/posters/centralPark.jpg" aria-hidden="true">
             <source src="assets/video/centralPark.mp4" type="video/mp4">
         </video>
-        
+
         <div class="content">
             <h1>CONSTRUA SEUS SONHOS</h1>
             <p>
-                Temos mais de 30 anos de história construindo com êxito e atendendo todos os perfis de clientes.
-                Junte-se a nós e vamos tornar o seu sonho uma realidade.
+                Desde 1989 executando obras corporativas, culturais, comerciais e industriais em São Paulo,
+                sempre buscando o equilíbrio entre qualidade, preço e prazo.
             </p>
             <div class="actions">
-                <form action="biografia.html">
-                    <button type="submit" class="btn btn-primary"><span></span>NOSSA HISTÓRIA</button>
-                </form>
-                <form action="projects.html">
-                    <button type="submit" class="btn btn-secondary"><span></span>PORTFÓLIO DE OBRAS</button>
-                </form>
+                <a href="projects.html" class="btn btn-primary"><span></span>PORTFÓLIO DE OBRAS</a>
+                <a href="biografia.html" class="btn btn-secondary"><span></span>NOSSA HISTÓRIA</a>
             </div>
         </div>
+
+        <a href="#company-stats" class="scroll-indicador" aria-label="Rolar para o conteúdo">
+            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+        </a>
     </header>
 
     <main>
-        <section id="company-stats">
+        <section id="company-stats" aria-label="A Lodge em números">
             <div class="stats-container">
                 <div class="stat-item">
-                    <span class="stat-number" data-target="30" data-prefix="+">0</span>
+                    <span class="stat-number" data-target="35" data-prefix="+">+35</span>
                     <span class="stat-description">Anos de Mercado</span>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-number" data-target="300" data-prefix="+" data-suffix="">0</span>
-                    <span class="stat-description">Projetos Entregues</span>
+                    <span class="stat-number" data-target="60" data-prefix="+">+60</span>
+                    <span class="stat-description">Obras Executadas</span>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-number" data-target="200" data-prefix="+">0</span>
-                    <span class="stat-description">Clientes Satisfeitos</span>
+                    <span class="stat-number" data-target="40" data-prefix="+">+40</span>
+                    <span class="stat-description">Clientes Corporativos</span>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-number" data-target="100" data-prefix="+">0</span>
-                    <span class="stat-description">Colaboradores</span>
+                    <span class="stat-number" data-target="1989">1989</span>
+                    <span class="stat-description">Registro no CREA</span>
                 </div>
             </div>
         </section>
 
         <section class="imoveis-disponiveis">
-   <div class="texto-principal">
-    <span class="sobretitulo">OBRAS EM DESTAQUE</span>
-    <h2>VEJA O NOSSO NÍVEL DE QUALIDADE</h2>
-    <p style="margin-bottom: 25px;">Explore uma seleção dos nossos empreendimentos que exemplificam nosso compromisso com a excelência, inovação e atenção aos detalhes.</p>
-    
-    <div id="filtros-categoria" class="filtros-container"></div>
-</div>
+            <div class="texto-principal">
+                <span class="sobretitulo">OBRAS EM DESTAQUE</span>
+                <h2>VEJA O NOSSO NÍVEL DE QUALIDADE</h2>
+                <p>Explore uma seleção dos nossos empreendimentos que exemplificam nosso compromisso com a excelência, inovação e atenção aos detalhes.</p>
+            </div>
 
-    <div id="home-carrossel-wrapper">
-        </div>
-</section>
+            <div id="filtros-categoria" class="filtros-container"></div>
+            <div id="home-carrossel-wrapper" class="galeria-grid" aria-live="polite"></div>
+
+            <a href="projects.html" class="btn-lodge btn-ver-todas">VER TODAS AS OBRAS <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </section>
 
         <section class="partnerships section-padding">
             <div class="section-title">
@@ -77,69 +84,55 @@
                 <p>Construindo juntos projetos de sucesso. Conheça alguns dos clientes que confiam na Lodge Engenharia:</p>
             </div>
 
-            <div class="client-logo-grid">
-                <a href="#" class="client-logo-item" title="Itaú Cultural">
-                    <img src="assets/img/logos/TAM.png" alt="Itaú Cultural">
-                </a>
-                <a href="#" class="client-logo-item" title="Avon">
-                    <img src="assets/img/logos/vogue.svg" alt="Avon">
-                </a>
-                <a href="#" class="client-logo-item" title="Bienal São Paulo">
-                    <img src="assets/img/logos/honda.png" alt="Bienal São Paulo">
-                </a>
-                <a href="#" class="client-logo-item" title="Schering-Plough">
-                    <img src="assets/img/logos/bioRitmo.webp" alt="Schering-Plough">
-                </a>
-                <a href="#" class="client-logo-item" title="Souza Cruz">
-                    <img src="assets/img/logos/volkswagen-10.svg" alt="Souza Cruz">
-                </a>
-                <a href="#" class="client-logo-item" title="BR Properties">
-                    <img src="assets/img/logos/citroen-2009.svg" alt="BR Properties">
-                </a>
-                <a href="#" class="client-logo-item" title="TAM">
-                    <img src="assets/img/logos/uol-universo-online.svg" alt="TAM">
-                </a>
-                <a href="#" class="client-logo-item" title="Editora Globo">
-                    <img src="assets/img/logos/loterias-1.svg" alt="Editora Globo">
-                </a>
-                <a href="#" class="client-logo-item" title="Mackenzie">
-                    <img src="assets/img/logos/pfizer-5.svg" alt="Mackenzie">
-                </a>
-                <a href="#" class="client-logo-item" title="Honda">
-                    <img src="assets/img/logos/mitsubishi-motors-svg-logo.svg" alt="Honda">
-                </a>
-                <a href="#" class="client-logo-item" title="Loterias Caixa">
-                    <img src="assets/img/logos/accenture.svg" alt="Loterias Caixa">
-                </a>
-                <a href="#" class="client-logo-item" title="Volkswagen">
-                    <img src="assets/img/logos/itau-3.svg" alt="Volkswagen">
-                </a>
-                <a href="#" class="client-logo-item" title="Globo">
-                    <img src="assets/img/logos/globo.svg" alt="Globo">
-                </a>
-                <a href="#" class="client-logo-item" title="Souza Cruz Logo">
-                    <img src="assets/img/logos/souza-cruz-logo.png" alt="Souza Cruz">
-                </a>
-                <a href="#" class="client-logo-item" title="Schering">
-                    <img src="assets/img/logos/schering.png" alt="Schering">
-                </a>
-            </div>
+            <ul class="client-logo-grid">
+                <li class="client-logo-item"><img src="assets/img/logos/itau-cultural.jpg" alt="Itaú Cultural" title="Itaú Cultural" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/volkswagen-10.svg" alt="Volkswagen" title="Volkswagen" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/accenture.svg" alt="Accenture" title="Accenture" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/editora-globo.jpg" alt="Editora Globo" title="Editora Globo" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/agfa.jpg" alt="AGFA" title="AGFA" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/hines.jpg" alt="Hines" title="Hines" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/pfizer-5.svg" alt="Pfizer" title="Pfizer" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/avon.jpg" alt="Avon" title="Avon" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/barzel.jpg" alt="Barzel Properties" title="Barzel Properties" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/emiliano.jpg" alt="Hotel Emiliano" title="Hotel Emiliano" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/forvia.jpg" alt="Forvia Faurecia" title="Forvia Faurecia" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/br-properties.jpg" alt="BR Properties" title="BR Properties" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/folha-de-s-o-paulo.svg" alt="Folha de S.Paulo" title="Folha de S.Paulo" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/souza-cruz-logo.png" alt="Souza Cruz" title="Souza Cruz" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/schering.png" alt="Schering-Plough" title="Schering-Plough" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/TAM.png" alt="TAM" title="TAM" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/honda.png" alt="Honda" title="Honda" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/uol-universo-online.svg" alt="UOL" title="UOL" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/vogue.svg" alt="Vogue" title="Vogue" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/bioRitmo.webp" alt="Bio Ritmo" title="Bio Ritmo" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/citroen-2009.svg" alt="Citroën" title="Citroën" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/mitsubishi-motors-svg-logo.svg" alt="Mitsubishi Motors" title="Mitsubishi Motors" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/mackenzie.jpg" alt="Universidade Presbiteriana Mackenzie" title="Universidade Presbiteriana Mackenzie" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/biogen.jpg" alt="Biogen Idec" title="Biogen Idec" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/autonomy.jpg" alt="Autonomy Investimentos" title="Autonomy Investimentos" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/loterias-1.svg" alt="Loterias Caixa" title="Loterias Caixa" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/bnai-brith.jpg" alt="B'nai B'rith" title="B'nai B'rith" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/cip.jpg" alt="Congregação Israelita Paulista" title="Congregação Israelita Paulista" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/agf.jpg" alt="AGF Seguros" title="AGF Seguros" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/macrologistica.jpg" alt="Macrologística" title="Macrologística" loading="lazy"></li>
+                <li class="client-logo-item"><img src="assets/img/logos/akad.jpg" alt="AKAD Computação Gráfica" title="AKAD Computação Gráfica" loading="lazy"></li>
+            </ul>
         </section>
 
         <section class="historia-lodge-sobreposta section-padding">
             <div class="historia-video-fundo">
-                <video autoplay muted loop playsinline class="historia-video-elemento">
-                    <source src="assets/video/city.mp4" type="video/mp4">
+                <video muted loop playsinline preload="none" data-lazy class="historia-video-elemento" poster="assets/img/posters/city.jpg" aria-hidden="true">
+                    <source data-src="assets/video/city.mp4" type="video/mp4">
                 </video>
             </div>
             <div class="historia-conteudo-container">
                 <div class="historia-texto-sobreposto">
                     <span class="texto-indicador"></span>
                     <h2>NOSSA TRAJETÓRIA</h2>
-                    <p>Desde a nossa fundação, a Lodge Engenharia tem se dedicado a transformar projetos em realidade, construindo não apenas estruturas, mas também relações de confiança e parceria. Com mais de 30 anos de experiência, trilhamos um caminho de inovação, qualidade e compromisso com cada cliente.</p>
+                    <p>Desde a nossa fundação, a Lodge Engenharia tem se dedicado a transformar projetos em realidade, construindo não apenas estruturas, mas também relações de confiança e parceria. Com mais de 35 anos de experiência, trilhamos um caminho de inovação, qualidade e compromisso com cada cliente.</p>
                     <p>Nossa história é marcada por desafios superados e sonhos concretizados, sempre com o objetivo de superar expectativas e entregar excelência em cada detalhe, moldando o horizonte das cidades e a vida das pessoas.</p>
                     <a href="biografia.html" class="btn-lodge">
-                        Conheça mais sobre nós <i class="fas fa-arrow-right"></i>
+                        Conheça mais sobre nós <i class="fas fa-arrow-right" aria-hidden="true"></i>
                     </a>
                 </div>
             </div>
