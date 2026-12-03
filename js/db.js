@@ -101,10 +101,11 @@ export const projetos = [
     obra({
         id: 'banco-master',
         titulo: 'BANCO MASTER',
+        cliente: 'Banco Master (em liquidação extrajudicial)',
         categoria: 'Corporativo',
         localizacao: 'Av. Angélica, 2197, São Paulo - SP',
         servico: 'Reforma de 6 andares corporativos',
-        descricao: 'Execução de 6 andares corporativos, da laje bruta à entrega: estações de trabalho, salas de reunião, diretoria, lounges e copas.',
+        descricao: 'Execução de 6 andares corporativos, da laje bruta à entrega: estações de trabalho, salas de reunião, diretoria, lounges e copas. O banco encontra-se em liquidação extrajudicial.',
         totalFotos: 9,
     }),
     obra({
