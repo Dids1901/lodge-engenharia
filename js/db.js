@@ -140,7 +140,7 @@ export const projetos = [
     obra({
         id: 'avon',
         titulo: 'AVON COSMÉTICOS',
-        categoria: 'Industrial',
+        categoria: 'Indústria/Laboratórios',
         localizacao: 'Av. Interlagos, 4300 – Fábrica de Interlagos, São Paulo - SP',
         servico: 'Reformas na fábrica: laboratórios, vestiários e cozinha industrial',
         descricao: 'Série de reformas na fábrica de Interlagos, com a operação em funcionamento.',
@@ -171,7 +171,7 @@ export const projetos = [
     obra({
         id: 'biogen',
         titulo: 'BIOGEN IDEC',
-        categoria: 'Corporativo',
+        categoria: 'Indústria/Laboratórios',
         localizacao: 'Av. Pres. Juscelino Kubitschek, 1400 – 6º andar, São Paulo - SP',
         servico: 'Construção de escritório e sala limpa',
         descricao: 'Construção do escritório da Biogen Idec, incluindo a execução de uma sala limpa aprovada pela ANVISA.',
@@ -182,7 +182,7 @@ export const projetos = [
         id: 'mackenzie',
         titulo: 'UNIVERSIDADE MACKENZIE',
         cliente: 'Universidade Presbiteriana Mackenzie',
-        categoria: 'Educação',
+        categoria: 'Indústria/Laboratórios',
         localizacao: 'Rua Maria Antônia, São Paulo - SP',
         servico: 'Execução de laboratório',
         descricao: 'Execução de laboratório na Universidade Presbiteriana Mackenzie, com bancadas em granito, cubas e pontos de gás, água e elétrica em cada estação.',
