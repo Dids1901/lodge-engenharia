@@ -47,8 +47,7 @@ export function carregarHeader() {
     const navbarHTML = `
         <nav class="navbar" aria-label="Menu principal">
             <a href="index.html" class="logo-link" aria-label="Lodge Engenharia - Início">
-                <img src="assets/img/lodgeLogoBranco.png" class="logo logo-branco" alt="Lodge Engenharia">
-                <img src="assets/img/lodgeLogo.png" class="logo logo-escuro" alt="Lodge Engenharia">
+                <img src="assets/img/lodgeLogo.png" class="logo" alt="Lodge Engenharia">
             </a>
             <ul>${linksHTML(atual)}</ul>
         </nav>
