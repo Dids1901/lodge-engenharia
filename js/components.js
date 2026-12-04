@@ -97,7 +97,7 @@ export function carregarFooter() {
     footerContainer.innerHTML = `
         <div class="footer-container-grid">
             <div class="footer-branding">
-                <img src="assets/img/lodgeLogoBranco.png" alt="Lodge Engenharia" class="footer-logo">
+                <img src="assets/img/lodgeLogo.png" alt="Lodge Engenharia" class="footer-logo">
                 <p class="footer-tagline">Construindo o Futuro com Qualidade e Inovação.</p>
             </div>
 

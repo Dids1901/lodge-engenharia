@@ -169,32 +169,33 @@ main { text-align: center; }
 
 /* --- Footer --- */
 .footer-section {
-    background-color: var(--primary-dark);
-    color: var(--text-color-light);
+    background-color: #e6e9ee;
+    border-top: 1px solid #d3d9e1;
+    color: var(--text-color-dark);
     padding: 50px 20px 0;
 }
 .footer-container-grid { max-width: var(--container); margin: 0 auto; padding-bottom: 40px; }
 .footer-branding { text-align: center; }
 .footer-logo { width: 180px; margin: 0 auto 10px; }
-.footer-tagline { color: #b8c7d9; }
+.footer-tagline { color: var(--text-muted); }
 .contato-detalhes {
     display: flex; justify-content: space-evenly; gap: 30px; flex-wrap: wrap;
     margin-top: 35px;
 }
 .contato-detalhes h3 {
-    font-size: 1.1rem; color: #fff;
+    font-size: 1.1rem; color: var(--primary-color);
     border-bottom: 2px solid var(--lodge-green-primary);
     padding-bottom: 8px; margin-bottom: 16px;
     display: inline-block;
 }
-.contato-detalhes p { display: flex; gap: 12px; margin-bottom: 12px; color: #dbe7f5; align-items: baseline; }
+.contato-detalhes p { display: flex; gap: 12px; margin-bottom: 12px; color: #3f4a57; align-items: baseline; }
 .contato-detalhes p i { width: 20px; text-align: center; color: var(--lodge-green-primary); }
-.contato-detalhes a:hover { color: #fff; text-decoration: underline; }
+.contato-detalhes a:hover { color: var(--primary-color); text-decoration: underline; }
 footer {
     text-align: center;
     padding: 18px 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    color: #b8c7d9;
+    border-top: 1px solid rgba(0, 32, 64, 0.1);
+    color: var(--text-muted);
     font-size: 0.9rem;
 }
 footer .mencao { font-size: 0.8rem; opacity: 0.8; }
