@@ -265,9 +265,9 @@ footer .mencao { font-size: 0.8rem; opacity: 0.8; }
     content: ''; position: absolute; inset: 0;
     background: linear-gradient(rgba(0, 20, 40, 0.65), rgba(0, 20, 40, 0.35));
 }
-/* Home: vídeo mais claro (camada escura mais leve) */
+/* Home: vídeo sem camada escura (o texto se apoia na sombra) */
 .banner::before {
-    background: linear-gradient(rgba(0, 20, 40, 0.35), rgba(0, 20, 40, 0.1));
+    background: none;
     z-index: 2;
 }
 
@@ -280,9 +280,9 @@ footer .mencao { font-size: 0.8rem; opacity: 0.8; }
     font-size: clamp(2.2rem, 6vw, 3.8rem);
     color: #fff;
     margin-bottom: 20px;
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55), 0 4px 24px rgba(0, 0, 0, 0.6);
 }
-.content p { font-size: 1.1rem; max-width: 700px; margin: 0 auto 30px; line-height: 1.8; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
+.content p { font-size: 1.1rem; max-width: 700px; margin: 0 auto 30px; line-height: 1.8; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 2px 14px rgba(0, 0, 0, 0.7); }
 
 .actions { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
 
