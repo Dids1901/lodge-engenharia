@@ -71,6 +71,7 @@ export function carregarHeader() {
         // Na página de detalhe o fundo é a foto da obra (definida em app.js), sem vídeo.
         const videoHTML = atual === 'detalhe' ? '' : `
             <video autoplay muted loop playsinline class="page-header-video" poster="assets/img/posters/buildings.jpg" aria-hidden="true">
+                <source src="assets/video/buildings-mobile.mp4" type="video/mp4" media="(max-width: 768px)">
                 <source src="assets/video/buildings.mp4" type="video/mp4">
             </video>`;
         header.innerHTML = `
@@ -159,30 +160,77 @@ function ativarNavbarScroll() {
 }
 
 /**
- * - Pausa vídeos de fundo para quem pediu menos animação no sistema.
+ * Vídeos de fundo (banner da home, cabeçalho das páginas, "Nossa trajetória"):
+ * - Garante as condições de autoplay (mudo + inline) e tenta tocar via JS.
+ * - Se o navegador bloquear (ex.: iPhone em Modo de Pouca Energia), esconde o
+ *   player e deixa só a imagem de capa, sem o botão de play nativo; tenta de
+ *   novo no primeiro toque/rolagem da pessoa.
  * - Vídeos com [data-lazy] só baixam quando chegam perto da tela.
+ * - Quem pediu menos animação no sistema fica só com a imagem de capa.
  */
 function configurarVideos() {
+    const videos = [...document.querySelectorAll('video.banner-video, video.page-header-video, video.historia-video-elemento')];
+    if (!videos.length) return;
+
     const reduzido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    videos.forEach(v => {
+        // Algumas engines só respeitam o "muted" como propriedade (não só atributo)
+        v.muted = true;
+        v.defaultMuted = true;
+        v.playsInline = true;
+        v.setAttribute('playsinline', '');
+        v.setAttribute('webkit-playsinline', '');
+        v.setAttribute('disablepictureinpicture', '');
+        v.setAttribute('disableremoteplayback', '');
+        // Fundo do container = capa, para não ficar preto enquanto carrega
+        if (v.poster && v.parentElement) {
+            v.parentElement.style.backgroundImage = `url("${v.poster}")`;
+            v.parentElement.classList.add('tem-capa');
+        }
+    });
+
     if (reduzido) {
-        document.querySelectorAll('video[autoplay]').forEach(v => {
-            v.removeAttribute('autoplay');
-            v.pause();
-        });
-        return; // vídeos lazy ficam só com o poster
+        videos.forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.classList.add('video-bloqueado'); });
+        return;
     }
 
-    const lazy = document.querySelectorAll('video[data-lazy]');
-    if (!lazy.length) return;
+    const bloqueados = new Set();
 
+    function tocar(video) {
+        const p = video.play();
+        if (!p) return;
+        p.then(() => {
+            video.classList.remove('video-bloqueado');
+            bloqueados.delete(video);
+        }).catch(() => {
+            video.classList.add('video-bloqueado');
+            bloqueados.add(video);
+        });
+    }
+
+    // Primeira interação da pessoa: tenta de novo os que foram bloqueados
+    const destravar = () => bloqueados.forEach(tocar);
+    ['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(ev =>
+        window.addEventListener(ev, destravar, { passive: true }));
+    // Ao voltar para a aba (ex.: saiu do Modo de Pouca Energia)
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) destravar(); });
+
+    const lazy = videos.filter(v => v.hasAttribute('data-lazy'));
+    videos.filter(v => !lazy.includes(v)).forEach(v => {
+        // Toca assim que tiver dados suficientes; e já tenta agora
+        v.addEventListener('canplay', () => { if (v.paused) tocar(v); }, { once: true });
+        tocar(v);
+    });
+
+    if (!lazy.length) return;
     const observer = new IntersectionObserver((entries, obs) => {
         entries.forEach(({ isIntersecting, target: video }) => {
             if (!isIntersecting) return;
             obs.unobserve(video);
             video.querySelectorAll('source[data-src]').forEach(s => { s.src = s.dataset.src; });
             video.load();
-            video.play().catch(() => { /* autoplay bloqueado: fica o poster */ });
+            video.addEventListener('canplay', () => tocar(video), { once: true });
         });
     }, { rootMargin: '300px 0px' });
 

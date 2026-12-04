@@ -123,6 +123,7 @@ main { text-align: center; }
     padding-top: 10px; padding-bottom: 10px;
 }
 .navbar.navbar-scrolled .logo { width: 150px; }
+.navbar:not(.navbar-scrolled) ul li a { text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65); }
 .navbar.navbar-scrolled ul li a { color: var(--primary-color); }
 
 /* --- Menu Mobile --- */
@@ -263,10 +264,7 @@ footer .mencao { font-size: 0.8rem; opacity: 0.8; }
 .banner::before,
 .page-header::before {
     content: ''; position: absolute; inset: 0;
-    background: linear-gradient(rgba(0, 20, 40, 0.65), rgba(0, 20, 40, 0.35));
-}
-/* Home: vídeo sem camada escura (o texto se apoia na sombra) */
-.banner::before {
+    /* Sem camada escura: vídeos no brilho original; o texto se apoia na sombra */
     background: none;
     z-index: 2;
 }
@@ -332,9 +330,26 @@ footer .mencao { font-size: 0.8rem; opacity: 0.8; }
     margin-top: 8vh;
     color: #fff;
     margin-bottom: 15px;
-    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.55), 0 4px 24px rgba(0, 0, 0, 0.6);
 }
-.header-content p { font-size: 1.2rem; max-width: 800px; margin: 0 auto; line-height: 1.6; }
+.header-content p {
+    font-size: 1.2rem; max-width: 800px; margin: 0 auto; line-height: 1.6;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8), 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+
+/* --- Vídeos de fundo: capa enquanto carrega / quando o autoplay é bloqueado --- */
+.tem-capa { background-size: cover; background-position: center; }
+.video-bloqueado { visibility: hidden; }
+.banner-video::-webkit-media-controls,
+.page-header-video::-webkit-media-controls,
+.historia-video-elemento::-webkit-media-controls,
+.banner-video::-webkit-media-controls-start-playback-button,
+.page-header-video::-webkit-media-controls-start-playback-button,
+.historia-video-elemento::-webkit-media-controls-start-playback-button {
+    display: none !important;
+    -webkit-appearance: none;
+}
+.banner-video, .page-header-video, .historia-video-elemento { pointer-events: none; }
 
 /* --- Estatísticas --- */
 #company-stats {
@@ -643,6 +658,8 @@ footer .mencao { font-size: 0.8rem; opacity: 0.8; }
    6. DETALHE DA OBRA
    ========================================= */
 .page-header-detalhe { height: 45vh; }
+/* Detalhe usa foto (não vídeo) e algumas são bem claras: mantém um véu leve para o título */
+.page-header-detalhe::before { background: linear-gradient(rgba(0, 20, 40, 0.45), rgba(0, 20, 40, 0.25)); }
 
 #detalhe-obra { max-width: var(--container); margin: 0 auto; text-align: left; }
 
