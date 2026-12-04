@@ -264,6 +264,10 @@ footer .mencao { font-size: 0.8rem; opacity: 0.8; }
 .page-header::before {
     content: ''; position: absolute; inset: 0;
     background: linear-gradient(rgba(0, 20, 40, 0.65), rgba(0, 20, 40, 0.35));
+}
+/* Home: vídeo mais claro (camada escura mais leve) */
+.banner::before {
+    background: linear-gradient(rgba(0, 20, 40, 0.35), rgba(0, 20, 40, 0.1));
     z-index: 2;
 }
 
@@ -278,7 +282,7 @@ footer .mencao { font-size: 0.8rem; opacity: 0.8; }
     margin-bottom: 20px;
     text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
 }
-.content p { font-size: 1.1rem; max-width: 700px; margin: 0 auto 30px; line-height: 1.8; }
+.content p { font-size: 1.1rem; max-width: 700px; margin: 0 auto 30px; line-height: 1.8; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
 
 .actions { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
 
